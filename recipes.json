@@ -49,5 +49,62 @@
       "Toast the sourdough. Take the pan off the heat and stir the lemon zest, a squeeze of lemon juice and most of the parsley into the beans. Season to taste.",
       "Spoon the beans onto the toast and finish with the remaining parsley and a drizzle of olive oil."
     ]
+  },
+  {
+    "slug": "chicken-with-creamy-mushroom-sauce",
+    "title": "Chicken with creamy mushroom sauce and mashed potato",
+    "description": "Golden chicken in a creamy Madeira and mushroom sauce with pancetta and tarragon, served with buttery mash and green beans.",
+    "added": "2026-12-28",
+    "tags": ["dinner", "main", "chicken"],
+    "prep": "25 min",
+    "cook": "40 min",
+    "servings": 4,
+    "ingredients": [
+      {
+        "heading": "For the chicken and sauce",
+        "items": [
+          "75 ml rapeseed oil",
+          "1 large chicken, jointed into 8 pieces",
+          "Salt, to taste",
+          "Freshly ground black pepper, to taste",
+          "200 g pancetta, diced",
+          "200 g shallots, peeled and halved",
+          "1 garlic bulb, halved crosswise",
+          "500 g mixed mushrooms, cleaned (such as chanterelles, ceps, morels or button mushrooms)",
+          "50 g unsalted butter",
+          "50 ml Madeira",
+          "500 ml dark chicken stock",
+          "300 ml double cream for the sauce",
+          "1 bunch fresh tarragon"
+        ]
+      },
+      {
+        "heading": "For the mash",
+        "items": [
+          "1 kg Maris Piper potatoes, peeled and cut into chunks",
+          "300 ml whole milk",
+          "300 ml double cream for the mash",
+          "150 g unsalted butter for the mash"
+        ]
+      },
+      {
+        "heading": "For the green beans",
+        "items": [
+          "150 g fine green beans, trimmed",
+          "A few knobs of unsalted butter for the beans"
+        ]
+      }
+    ],
+    "steps": [
+      "Pat the chicken dry and season it with salt and pepper. Heat half the oil in a wide pan over medium-high heat. Brown the chicken on all sides in batches, adding the remaining oil for the second batch. Transfer the browned pieces to a plate.",
+      "Fry the pancetta in the same pan until crisp. Stir in the shallots, garlic and mushrooms and fry for 3 minutes, stirring occasionally.",
+      "Put the chicken back in the pan and let it fry for 2 minutes. Add the butter, Madeira, stock, cream and tarragon and bring the sauce to a gentle bubble.",
+      "Simmer for 20 minutes. If needed, cook a little longer until the thickest part of each chicken piece reaches 74°C without the thermometer touching bone. Lift out both garlic halves.",
+      "While the chicken simmers, cover the potatoes with cold salted water and bring to a boil. Boil for 15 minutes, then check whether a knife slides easily into a chunk. Give them a few more minutes if they are still firm.",
+      "Drain the potatoes well and return them to the warm pan to steam dry. Mash them with the butter, then stir in the milk and cream gradually until smooth. Season to taste.",
+      "Blanch the green beans in boiling water for 2 minutes. Transfer them to ice water to stop them cooking, then drain well.",
+      "Melt a few knobs of butter in a small frying pan. Toss the beans in the butter for 2 minutes, until glossy and tender.",
+      "Spoon the mash into bowls, set the chicken on top and ladle over the mushroom sauce. Serve with the buttered green beans."
+    ]
   }
 ]
