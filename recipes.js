@@ -169,8 +169,8 @@ async function loadRecipes() {
   content.replaceChildren(status);
   try {
     const [response, tagResponse] = await Promise.all([
-      fetch(new URL('./recipes.json', import.meta.url)),
-      fetch(new URL('./tags.json', import.meta.url)),
+      fetch(new URL('./recipes.json', import.meta.url), { cache: 'no-cache' }),
+      fetch(new URL('./tags.json', import.meta.url), { cache: 'no-cache' }),
     ]);
     if (!response.ok) throw new Error(`Recipe data returned HTTP ${response.status}`);
     const recipes = await response.json();

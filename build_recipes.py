@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 from datetime import date
@@ -7,6 +8,19 @@ from urllib.parse import urljoin
 
 SITE_ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://dknappett.github.io/recipes/"
+
+
+def asset_version():
+    digest = hashlib.sha256()
+    for name in ("styles.css", "recipes.js", "carousel.js"):
+        digest.update((SITE_ROOT / name).read_bytes())
+    return digest.hexdigest()[:10]
+
+
+def stamp_index(version):
+    path = SITE_ROOT / "index.html"
+    html = re.sub(r'(href|src)="(styles\.css|recipes\.js)(?:\?v=[^"]*)?"', rf'\1="\2?v={version}"', path.read_text(encoding="utf-8"))
+    path.write_text(html, encoding="utf-8")
 
 
 def recipe_dir(slug):
@@ -37,7 +51,7 @@ def tag_labels(recipe, tag_groups, group):
     return [tag_groups[group][tag] for tag in recipe.get("tags", []) if tag in tag_groups[group]]
 
 
-def recipe_page(recipe, tag_groups):
+def recipe_page(recipe, tag_groups, version):
     title = escape(recipe["title"])
     description = escape(recipe["description"])
     url = f"{SITE_URL}recipe/{recipe['slug']}/"
@@ -87,7 +101,7 @@ def recipe_page(recipe, tag_groups):
         if len(photos) == 1:
             gallery = f'        <div class="gallery">{slides}</div>\n'
         else:
-            carousel_script = '    <script type="module" src="../../carousel.js"></script>\n'
+            carousel_script = f'    <script type="module" src="../../carousel.js?v={version}"></script>\n'
             gallery = f"""        <section class="gallery" aria-label="Recipe photos">
           <div class="gallery-track" role="group" aria-label="Scrollable photos" tabindex="0">
 {slides}
@@ -128,7 +142,7 @@ def recipe_page(recipe, tag_groups):
     <meta name="description" content="{description}">
     <title>{title} | Recipe Box</title>
     <link rel="canonical" href="{url}">
-    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../styles.css?v={version}">
     <script type="application/ld+json">
 {metadata}
     </script>
@@ -170,6 +184,7 @@ def build():
     recipes = json.loads((SITE_ROOT / "recipes.json").read_text(encoding="utf-8"))
     tag_groups = load_tag_groups()
     known_tags = {tag for tags in tag_groups.values() for tag in tags}
+    version = asset_version()
     pages = {}
     for recipe in recipes:
         slug = recipe["slug"]
@@ -183,12 +198,13 @@ def build():
             raise ValueError(f"Unknown tags for {slug!r}: {', '.join(unknown)} (add them to tags.json)")
         if recipe.get("added"):
             date.fromisoformat(recipe["added"])
-        pages[slug] = recipe_page(recipe, tag_groups)
+        pages[slug] = recipe_page(recipe, tag_groups, version)
 
     for slug, html in pages.items():
         path = recipe_dir(slug) / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
+    stamp_index(version)
 
 
 if __name__ == "__main__":

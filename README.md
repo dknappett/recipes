@@ -26,6 +26,10 @@ After editing the recipe data, run `python3 build_recipes.py` from the
 repository root. Commit the updated data and generated pages together. If
 you remove a recipe, remove its folder under `recipe/` too, including its photos.
 
+Also run the build after changing `styles.css`, `recipes.js` or
+`carousel.js`. It adds a version to their links so browsers load the new files
+instead of cached copies.
+
 Photos are optional. Upload your own photos (or ones you have permission to
 publish) to `recipe/<slug>/photos/`, then add a `photos` array to the recipe.
 Each `src` is relative to the recipe folder and includes the `photos/` prefix:
