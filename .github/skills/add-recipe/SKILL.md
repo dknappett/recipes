@@ -28,8 +28,10 @@ conventions.
    uses these same lines as Schema.org `recipeIngredient` entries for Apple
    HomeView.
 4. Use a unique lowercase hyphenated `slug`, a valid `added` date, valid `prep`
-   and `cook` durations, a realistic serving count, and tags that exist in
-   `tags.json`. Put timer durations directly in the relevant method step.
+   and `cook` durations, and tags that exist in `tags.json`. Use `servings` for
+   portions or `yield` for a batch. Keep any supplied chilling time and tips
+   in `chill` and `tips`. Put timer durations directly in the relevant method
+   step.
 5. Add the recipe to `recipes.json`; do not hand-edit generated recipe HTML.
 
 ## Photos

@@ -28,9 +28,15 @@ def recipe_dir(slug):
 
 
 def duration(value):
+    minute_range = re.fullmatch(r"(\d+)–(\d+) min", value)
+    if minute_range:
+        start, end = minute_range.groups()
+        if int(start) > int(end):
+            raise ValueError(f"Invalid duration range {value!r}; put the shorter time first")
+        return f"PT{end}M"
     match = re.fullmatch(r"(?:(\d+) hr(?: )?)?(?:(\d+) min)?", value)
     if not match or not any(match.groups()):
-        raise ValueError(f"Invalid duration {value!r}; use '10 min' or '1 hr 20 min'")
+        raise ValueError(f"Invalid duration {value!r}; use '10 min', '9–12 min', or '1 hr 20 min'")
     hours, minutes = match.groups()
     return "PT" + (f"{hours}H" if hours else "") + (f"{minutes}M" if minutes else "")
 
@@ -47,6 +53,11 @@ def recipe_page(recipe, meal_tags, version):
     photos = recipe.get("photos", [])
     groups = recipe["ingredients"]
     steps = recipe["steps"]
+    makes_batch = "yield" in recipe
+    recipe_yield = recipe["yield"] if makes_batch else f"{recipe['servings']} servings"
+    chill = recipe.get("chill")
+    if chill is not None:
+        duration(chill)
     data = {
         "@context": "https://schema.org",
         "@type": "Recipe",
@@ -55,7 +66,7 @@ def recipe_page(recipe, meal_tags, version):
         "description": recipe["description"],
         "prepTime": duration(recipe["prep"]),
         "cookTime": duration(recipe["cook"]),
-        "recipeYield": f"{recipe['servings']} servings",
+        "recipeYield": recipe_yield,
         "recipeIngredient": [item for group in groups for item in group["items"]],
         "recipeInstructions": [{"@type": "HowToStep", "text": step} for step in steps],
     }
@@ -105,9 +116,18 @@ def recipe_page(recipe, meal_tags, version):
         ingredients.append(f'<ul class="ingredients" role="list">\n{items}\n</ul>')
     ingredient_html = "\n".join(ingredients)
     step_html = "\n".join(f"<li>{escape(step)}</li>" for step in steps)
+    tips_html = ""
+    if recipe.get("tips"):
+        items = "\n".join(f"<li>{escape(tip)}</li>" for tip in recipe["tips"])
+        tips_html = f"\n            <h3>Tips</h3>\n            <ul>{items}</ul>"
+    recipe_facts = [("Prep", recipe["prep"])]
+    if chill is not None:
+        recipe_facts.append(("Chill", chill))
+    recipe_facts.append(("Cook", recipe["cook"]))
+    recipe_facts.append(("Makes", recipe_yield) if makes_batch else ("Serves", recipe["servings"]))
     facts = "\n".join(
         f"<div><dt>{label}</dt><dd>{escape(str(value))}</dd></div>"
-        for label, value in (("Prep", recipe["prep"]), ("Cook", recipe["cook"]), ("Serves", recipe["servings"]))
+        for label, value in recipe_facts
     )
     tag_html = ""
     if all_labels:
@@ -150,7 +170,7 @@ def recipe_page(recipe, meal_tags, version):
           </section>
           <section>
             <h2>Method</h2>
-            <ol class="steps">{step_html}</ol>
+            <ol class="steps">{step_html}</ol>{tips_html}
           </section>
         </div>
       </article>

@@ -18,9 +18,14 @@ links redirect to the new pages. Set `added` to the date you added the recipe
 (`YYYY-MM-DD`) for **Newest** sorting. Leave out `heading` for an unlabelled
 ingredient group.
 
-Use times such as `0 min`, `10 min`, `1 hr` or `1 hr 20 min` for `prep` and
-`cook`. Write any timer duration directly in the step (for example,
-“Simmer for 5 minutes”), not just in the overall cook time.
+Use times such as `0 min`, `10 min`, `1 hr` or `1 hr 20 min` for `prep`,
+`cook`, and optional `chill`. A minute range such as `9–12 min` is shown as
+written; time sorting and structured data use its upper end. Time sorting
+includes chilling when specified.
+Write any timer duration directly in the step (for example, “Simmer for
+5 minutes”), not just in the overall cook time. Use `servings` for portions,
+or a `yield` string such as `25–30 biscuits` for a batch. Add an optional
+`tips` array for notes that are not cooking steps.
 
 After editing the recipe data, run `python3 build_recipes.py` from the
 repository root. Commit the updated data and generated pages together. If

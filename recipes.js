@@ -26,6 +26,8 @@ function recipeUrl(slug) {
 }
 
 function minutes(value) {
+  const range = /^\d+–(\d+) min$/.exec(value ?? '');
+  if (range) return Number(range[1]);
   const match = /^(?:(\d+) hr ?)?(?:(\d+) min)?$/.exec(value ?? '');
   return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 0;
 }
@@ -90,8 +92,9 @@ function showIndex(recipes, tagGroups) {
     const cover = recipe.photos?.[0];
     if (cover) card.append(photoImage(recipeUrl(recipe.slug) + cover.src, cover.alt));
     const copy = element('div', null, 'card-copy');
+    const chillTime = recipe.chill ? `${recipe.chill} chill · ` : '';
     copy.append(
-      element('p', `${recipe.prep} prep · ${recipe.cook} cook`, 'eyebrow'),
+      element('p', `${recipe.prep} prep · ${chillTime}${recipe.cook} cook`, 'eyebrow'),
       element('h2', recipe.title),
       element('p', recipe.description),
     );
@@ -99,7 +102,7 @@ function showIndex(recipes, tagGroups) {
     item.append(card);
     const text = [recipe.title, ...recipe.ingredients.flatMap((group) => group.items)]
       .join(' ').toLowerCase();
-    const time = minutes(recipe.prep) + minutes(recipe.cook);
+    const time = minutes(recipe.prep) + minutes(recipe.chill) + minutes(recipe.cook);
     return { item, recipe, order, text, time, tags: new Set(recipe.tags ?? []) };
   });
 
