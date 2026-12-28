@@ -41,9 +41,11 @@ are relative to `docs/`:
 ]
 ```
 
-The first photo is the cover and appears on the recipe card. The remaining
-photos appear below it on the recipe page. Captions are optional; add useful
-alt text for each photo. Omit `photos` or use `[]` for a text-only recipe.
+The first photo is the cover and appears on the recipe card. On the recipe
+page, swipe through multiple photos below the title and cooking times, or use
+the arrow buttons. A single photo appears without controls. Captions are
+optional; add useful alt text for each photo. Omit `photos` or use `[]` for a
+text-only recipe.
 
 ## Cook on Apple HomeView
 

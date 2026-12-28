@@ -112,16 +112,42 @@ h3 { font-size: 1.25rem; }
 .facts { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 1.5rem 0 0; }
 .facts dt { font-weight: 700; color: var(--accent); }
 .facts dd { margin: 0; }
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
+.gallery { margin-bottom: 2.5rem; }
 .gallery figure { margin: 0; }
-.gallery figure:first-child { grid-column: 1 / -1; }
 .gallery img { display: block; width: 100%; border-radius: 1rem; }
 .gallery figcaption { margin-top: .4rem; color: var(--muted); }
+.gallery-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+}
+.gallery-track figure { min-width: 0; scroll-snap-align: start; }
+.gallery-track img {
+  height: clamp(10rem, 50vh, 28rem);
+  object-fit: contain;
+  background: var(--soft);
+}
+.gallery-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .75rem;
+  color: var(--muted);
+}
+.gallery-controls button {
+  min-width: var(--touch-size);
+  min-height: var(--touch-size);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+.gallery-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
 .recipe-body {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -147,7 +173,7 @@ h3 { font-size: 1.25rem; }
 .steps li::marker { color: var(--accent); font-weight: 700; }
 
 @media (max-width: 42rem) {
-  .recipe-body, .gallery { grid-template-columns: 1fr; }
+  .recipe-body { grid-template-columns: 1fr; }
 }
 
 @media print {

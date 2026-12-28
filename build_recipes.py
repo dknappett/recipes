@@ -39,7 +39,7 @@ def recipe_page(recipe):
         data["image"] = [urljoin(SITE_URL, photo["src"]) for photo in photos]
     metadata = json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
 
-    gallery = ""
+    gallery = carousel_script = ""
     if photos:
         figures = []
         for index, photo in enumerate(photos):
@@ -50,7 +50,22 @@ def recipe_page(recipe):
             loading = ' loading="lazy"' if index else ""
             caption = f'<figcaption>{escape(photo["caption"])}</figcaption>' if photo.get("caption") else ""
             figures.append(f'<figure><img src="{escape(src)}" alt="{alt}"{loading}>{caption}</figure>')
-        gallery = '        <div class="gallery">' + "\n".join(figures) + "</div>\n"
+        slides = "\n".join(figures)
+        if len(photos) == 1:
+            gallery = f'        <div class="gallery">{slides}</div>\n'
+        else:
+            carousel_script = '    <script type="module" src="../../carousel.js"></script>\n'
+            gallery = f"""        <section class="gallery" aria-label="Recipe photos">
+          <div class="gallery-track" role="group" aria-label="Scrollable photos" tabindex="0">
+{slides}
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" aria-label="Previous photo">←</button>
+            <span class="gallery-position" role="status"></span>
+            <button type="button" aria-label="Next photo">→</button>
+          </div>
+        </section>
+"""
 
     ingredients = []
     for group in groups:
@@ -80,7 +95,7 @@ def recipe_page(recipe):
     <script type="application/ld+json">
 {metadata}
     </script>
-  </head>
+{carousel_script}  </head>
   <body>
     <header class="masthead">
       <a class="brand" href="../../">Recipe Box</a>
