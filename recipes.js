@@ -115,7 +115,7 @@ function showIndex(recipes, tagGroups) {
     groups.push(buttons);
   }
   const ready = select('Ready in', [['', 'Any time'], ['30', '30 min or less'], ['60', '1 hr or less']]);
-  const sort = select('Sort by', [['newest', 'Newest'], ['title', 'A–Z'], ['quickest', 'Quickest']]);
+  const sort = select('Sort by', [['title', 'A–Z'], ['newest', 'Newest'], ['quickest', 'Quickest']]);
   const clear = element('button', 'Clear filters', 'clear-filters');
   clear.type = 'button';
   clear.addEventListener('click', () => {
