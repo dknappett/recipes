@@ -11,7 +11,7 @@ conventions.
 
 ## Prepare the recipe
 
-1. Read `README.md`, `recipes.json`, and `tags.json`. Check the git status and
+1. Read `README.md`, `tags.json`, and an existing `recipe/<slug>/recipe.json`. Check the git status and
    preserve unrelated work. Do not overwrite or discard the user's changes.
 2. Before editing, ask which supplied parts the user wants kept as written and
    which they want rewritten. Ask once, as a concise checklist covering the
@@ -27,12 +27,15 @@ conventions.
    descriptive details that help identify the ingredient. The generated page
    uses these same lines as Schema.org `recipeIngredient` entries for Apple
    HomeView.
-4. Use a unique lowercase hyphenated `slug`, a valid `added` date, valid `prep`
+4. Use a unique lowercase hyphenated slug as the folder name, a valid `added` date, valid `prep`
    and `cook` durations, and tags that exist in `tags.json`. Use `servings` for
    portions or `yield` for a batch. Keep any supplied chilling time and tips
    in `chill` and `tips`. Put timer durations directly in the relevant method
    step.
-5. Add the recipe to `recipes.json`; do not hand-edit generated recipe HTML.
+5. Save the recipe as `recipe/<slug>/recipe.json` (no `slug` field); do not
+   hand-edit generated recipe HTML or `index.json`. If the build reports a
+   hand-edited page, ask the user whether to copy that change into
+   `recipe.json` or discard it with `--force`.
 
 ## Photos
 
@@ -60,12 +63,12 @@ Verify the generated page and its JSON-LD: title and URL are correct,
 `recipeIngredient` matches the flattened ingredient groups, instructions match
 the user's keep/rewrite choices, and every listed photo exists and is included
 in the gallery and structured image data. Inspect the diff to ensure only the
-intended recipe data, generated page, and its photos changed.
+intended `recipe.json`, generated page, `index.json`, and photos changed.
 
 ## Commit and publish
 
-When the user asks to add the recipe, commit the recipe data, generated page,
-and its photos together, then push the current intended branch. Before pushing,
+When the user asks to add the recipe, commit the `recipe.json`, generated page,
+`index.json`, and photos together, then push the current intended branch. Before pushing,
 check the remote owner and verify that `gh api user --jq .login` matches that
 owner. Use the matching authenticated GitHub CLI account for this push without
 changing global Git credentials or exposing tokens. If the account does not

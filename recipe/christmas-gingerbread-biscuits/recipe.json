@@ -1,0 +1,64 @@
+{
+  "title": "🎄 Christmas Gingerbread Biscuits",
+  "description": "Crisp edges, slightly chewy centres, with black treacle",
+  "added": "2026-12-28",
+  "tags": [
+    "snack",
+    "dessert"
+  ],
+  "photos": [
+    {
+      "src": "photos/gingerbread-biscuits.webp",
+      "alt": "Star, tree and gingerbread-person biscuits on a plate",
+      "caption": "Christmas gingerbread biscuits (AI-generated illustration)"
+    },
+    {
+      "src": "photos/cutting-the-dough.webp",
+      "alt": "Star and tree shapes cut from rolled gingerbread dough on baking parchment",
+      "caption": "Cutting out the Christmas shapes (AI-generated illustration)"
+    },
+    {
+      "src": "photos/cooling-on-a-rack.webp",
+      "alt": "Baked gingerbread biscuits cooling on a wire rack",
+      "caption": "Cooling on a wire rack (AI-generated illustration)"
+    }
+  ],
+  "prep": "20 min",
+  "chill": "1 hr 15 min",
+  "cook": "9–12 min",
+  "yield": "Approximately 25–30 medium biscuits",
+  "ingredients": [
+    {
+      "items": [
+        "350 g plain flour, plus extra for dusting",
+        "125 g unsalted butter",
+        "125 g dark brown soft sugar",
+        "75 g golden syrup",
+        "50 g black treacle",
+        "1 large egg",
+        "3 tsp ground ginger",
+        "1 tsp ground cinnamon",
+        "¼ tsp ground cloves (optional)",
+        "¼ tsp salt"
+      ]
+    }
+  ],
+  "steps": [
+    "In a saucepan over a low heat, gently melt together the butter, brown sugar, golden syrup and black treacle. Stir until combined, then leave to cool for 10–15 minutes until lukewarm.",
+    "In a mixing bowl, add the flour, ginger, cinnamon, cloves and salt.",
+    "Beat the egg into the cooled treacle mixture. Slowly pour the wet mixture into the dry ingredients. Fit the flex-edge beater to your KitchenAid. Set the KitchenAid to speed 1 (Stir) and mix for 30–60 seconds, stopping as soon as a soft dough forms.",
+    "Flatten the dough into a disc. Wrap in cling film. Refrigerate for at least 1 hour.",
+    "Lightly dust the work surface and rolling pin with extra plain flour, then roll the dough to 5 mm thick. Cut out your Christmas shapes. Place on baking trays lined with parchment. Refrigerate for another 10–15 minutes.",
+    "Preheat the oven to 170°C fan / 190°C conventional. Bake according to size: small shapes for 8–9 minutes, medium shapes for 9–11 minutes, and large shapes for 11–13 minutes. The edges should be set, but the centres should still feel slightly soft.",
+    "Leave on the baking tray for 5–10 minutes. Transfer to a wire rack to cool completely. Decorate with icing once cooled."
+  ],
+  "tips": [
+    "No bicarbonate of soda or baking powder required.",
+    "5 mm thickness gives the best balance of crisp edges and chewy centres.",
+    "Don't overbake. The biscuits firm up as they cool.",
+    "Don't overmix. Stop the KitchenAid as soon as the dough comes together.",
+    "Make ahead. The dough can be refrigerated overnight.",
+    "Store airtight once completely cooled to preserve the chewy texture.",
+    "The result: Rich, warmly spiced Christmas gingerbread with a lovely black treacle flavour, defined shapes and slightly chewy centres. 🎄🍪"
+  ]
+}

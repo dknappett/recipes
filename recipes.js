@@ -89,7 +89,7 @@ function showIndex(recipes, tagGroups) {
   const entries = recipes.map((recipe, order) => {
     const item = element('li');
     const card = link(null, recipeUrl(recipe.slug), 'card');
-    const cover = recipe.photos?.[0];
+    const cover = recipe.cover;
     if (cover) card.append(photoImage(recipeUrl(recipe.slug) + cover.src, cover.alt));
     const copy = element('div', null, 'card-copy');
     const chillTime = recipe.chill ? `${recipe.chill} chill · ` : '';
@@ -100,7 +100,7 @@ function showIndex(recipes, tagGroups) {
     );
     card.append(copy);
     item.append(card);
-    const text = [recipe.title, ...recipe.ingredients.flatMap((group) => group.items)]
+    const text = [recipe.title, ...recipe.ingredients]
       .join(' ').toLowerCase();
     const time = minutes(recipe.prep) + minutes(recipe.chill) + minutes(recipe.cook);
     return { item, recipe, order, text, time, tags: new Set(recipe.tags ?? []) };
@@ -188,7 +188,7 @@ async function loadRecipes() {
   content.replaceChildren(status);
   try {
     const [response, tagResponse] = await Promise.all([
-      fetch(new URL('./recipes.json', import.meta.url), { cache: 'no-cache' }),
+      fetch(new URL('./index.json', import.meta.url), { cache: 'no-cache' }),
       fetch(new URL('./tags.json', import.meta.url), { cache: 'no-cache' }),
     ]);
     if (!response.ok) throw new Error(`Recipe data returned HTTP ${response.status}`);

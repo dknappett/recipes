@@ -10,11 +10,12 @@ wider screens they sit side by side.
 
 ## Add a recipe
 
-Edit [`recipes.json`](recipes.json) and add an entry to the array. Copy the
-example as a starting point. Give each recipe a unique `slug` containing
-lowercase letters or digits separated by single hyphens; keep it unchanged
-after sharing the recipe link (`recipe/your-slug/`). Old `?recipe=your-slug`
-links redirect to the new pages. Set `added` to the date you added the recipe
+Each recipe lives in its own folder, `recipe/<slug>/`, with its data in
+`recipe.json`. To add a recipe, create a folder and copy an existing
+`recipe.json` into it as a starting point. The folder name is the recipe's
+`slug`: use lowercase letters or digits separated by single hyphens, and keep
+it unchanged after sharing the recipe link (`recipe/your-slug/`). Old
+`?recipe=your-slug` links redirect to the new pages. Set `added` to the date you added the recipe
 (`YYYY-MM-DD`) for **Newest** sorting. Leave out `heading` for an unlabelled
 ingredient group.
 
@@ -27,16 +28,23 @@ Write any timer duration directly in the step (for example, “Simmer for
 or a `yield` string such as `25–30 biscuits` for a batch. Add an optional
 `tips` array for notes that are not cooking steps.
 
-After editing the recipe data, run `python3 build_recipes.py` from the
-repository root. Commit the updated data and generated pages together. If
-you remove a recipe, remove its folder under `recipe/` too, including its photos.
+After editing recipe data, run `python3 build_recipes.py` from the
+repository root. It generates each recipe's `index.html` and the small
+`index.json` the home page uses for cards, search and filters. Commit the
+updated data and generated files together. To remove a recipe, delete its
+folder under `recipe/`, including its photos, then run the build.
+
+Don't edit generated `index.html` pages; the next build would overwrite them.
+Each page has a checksum, and the build stops if a page was changed by hand.
+Copy the change into that recipe's `recipe.json` and build again, or run
+`python3 build_recipes.py --force` to discard the page edits.
 
 Also run the build after changing `styles.css`, `recipes.js` or
 `carousel.js`. It adds a version to their links so browsers load the new files
 instead of cached copies.
 
 Photos are optional. Upload your own photos (or ones you have permission to
-publish) to `recipe/<slug>/photos/`, then add a `photos` array to the recipe.
+publish) to `recipe/<slug>/photos/`, then add a `photos` array to its `recipe.json`.
 Each `src` is relative to the recipe folder and includes the `photos/` prefix:
 
 ```json
@@ -80,7 +88,7 @@ embedded in the generated recipe HTML, not the index.
 
 From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1`
 and open <http://127.0.0.1:8000/>. Serve the index over HTTP so it can load
-the recipe data.
+the recipe index.
 
 Push to `main`. In **Settings → Pages**, select **Deploy from a branch**,
 then select **main** and **/ (root)** if they aren't already set. After
