@@ -114,22 +114,20 @@ function showIndex(recipes, tagGroups) {
     filters.append(fieldset);
     groups.push(buttons);
   }
-  const ready = select('Ready in', [['', 'Any time'], ['30', '30 min or less'], ['60', '1 hr or less']]);
   const sort = select('Sort by', [['title', 'A–Z'], ['newest', 'Newest'], ['quickest', 'Quickest']]);
   const clear = element('button', 'Clear filters', 'clear-filters');
   clear.type = 'button';
   clear.addEventListener('click', () => {
     for (const button of groups.flat()) button.setAttribute('aria-pressed', 'false');
-    ready.control.value = '';
     update();
   });
   const controls = element('div', null, 'index-controls');
-  controls.append(ready.label, clear);
+  controls.append(clear);
   filters.append(controls);
   sort.control.addEventListener('change', () => update());
-  ready.control.addEventListener('change', () => update());
   const toolbar = element('div', null, 'index-toolbar');
-  toolbar.append(search, sort.label, filters);
+  toolbar.append(search, sort.label);
+  if (groups.length) toolbar.append(filters);
 
   function update() {
     const query = input.value.trim().toLowerCase();
@@ -138,15 +136,13 @@ function showIndex(recipes, tagGroups) {
       .map((buttons) => buttons.filter((button) => button.getAttribute('aria-pressed') === 'true')
         .map((button) => button.value))
       .filter((tags) => tags.length);
-    const limit = Number(ready.control.value) || Infinity;
-    const active = selected.flat().length + (limit < Infinity ? 1 : 0);
+    const active = selected.flat().length;
     summary.textContent = active ? `Filters (${active})` : 'Filters';
     clear.hidden = !active;
     let matches = 0;
     for (const entry of entries) {
       entry.item.hidden = !terms.every((term) => entry.text.includes(term))
-        || !selected.every((tags) => tags.some((tag) => entry.tags.has(tag)))
-        || entry.time > limit;
+        || !selected.every((tags) => tags.some((tag) => entry.tags.has(tag)));
       if (!entry.item.hidden) matches++;
     }
     cards.replaceChildren(...[...entries].sort(sorts[sort.control.value]).map((entry) => entry.item));

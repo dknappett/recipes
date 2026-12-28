@@ -4,7 +4,7 @@
     "title": "Lemon butter beans on toast",
     "description": "Creamy butter beans with lemon, garlic and parsley, spooned over crisp sourdough.",
     "added": "2026-12-28",
-    "tags": ["breakfast", "brunch", "lunch", "on-toast", "beans-pulses", "vegetarian", "vegan", "dairy-free", "weeknight", "budget"],
+    "tags": ["breakfast", "brunch", "lunch"],
     "photos": [
       {
         "src": "photos/toast.webp",
@@ -55,7 +55,7 @@
     "title": "Creamy Mushroom Chicken with Buttery Mash",
     "description": "Golden chicken in a creamy Madeira and mushroom sauce with pancetta and tarragon, served with buttery mash and green beans.",
     "added": "2026-12-28",
-    "tags": ["dinner", "main", "chicken"],
+    "tags": ["dinner"],
     "photos": [
       {
         "src": "photos/plated-chicken.webp",

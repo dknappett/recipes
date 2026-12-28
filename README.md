@@ -4,7 +4,7 @@ A static, public cookbook for GitHub Pages. Recipe pages are generated locally
 with Python 3; no packages or server-side code are needed.
 The home page is the recipe index. Search by recipe name or ingredient to
 filter the list as you type, sort by A–Z (default), newest or quickest, and open
-**Filters** to narrow by tag or total time. Each recipe links back to the index. On narrow
+**Filters** to narrow by meal. Each recipe links back to the index. On narrow
 screens the ingredients and method stack, and on wider screens they sit side
 by side.
 
@@ -56,18 +56,13 @@ text-only recipe.
 
 ## Tags and filters
 
-Add a `tags` array using tag IDs from [`tags.json`](tags.json), for example
-`"tags": ["dinner", "pasta", "vegetarian", "italian", "weeknight"]`. Tags are
-grouped as **Meal**, **Dish**, **Main ingredient**, **Diet**, **Cuisine** and
-**Good for**. Choose any that apply; a recipe can belong to several meals.
-Filters show only tags used by at least one recipe. Selecting several tags in one
-group shows recipes with any of them; selecting tags in different groups shows
-recipes that match every group. **Ready in** uses prep plus cook time.
+Add a `tags` array using meal IDs from [`tags.json`](tags.json), for example
+`"tags": ["lunch", "dinner"]`. A recipe can belong to several meals. Filters
+show only meals used by at least one recipe. Selecting multiple meals shows
+recipes that match any of them.
 
-To add a new tag, add an ID and display name to a group in `tags.json`. Use
-lowercase letters, digits and hyphens for IDs. The build fails if a recipe uses
-a tag not listed there. Tags also appear on the recipe page and in its
-Schema.org data (meal and dish as category, cuisine, diet and keywords).
+The build fails if a recipe uses a tag not listed in the **Meal** group.
+Meal tags also appear on the recipe page and in its Schema.org data.
 
 ## Cook on Apple HomeView
 

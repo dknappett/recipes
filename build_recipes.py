@@ -35,23 +35,12 @@ def duration(value):
     return "PT" + (f"{hours}H" if hours else "") + (f"{minutes}M" if minutes else "")
 
 
-DIETS = {
-    "vegetarian": "https://schema.org/VegetarianDiet",
-    "vegan": "https://schema.org/VeganDiet",
-    "gluten-free": "https://schema.org/GlutenFreeDiet",
-}
-
-
 def load_tag_groups():
     groups = json.loads((SITE_ROOT / "tags.json").read_text(encoding="utf-8"))
     return {group["label"]: group["tags"] for group in groups}
 
 
-def tag_labels(recipe, tag_groups, group):
-    return [tag_groups[group][tag] for tag in recipe.get("tags", []) if tag in tag_groups[group]]
-
-
-def recipe_page(recipe, tag_groups, version):
+def recipe_page(recipe, meal_tags, version):
     title = escape(recipe["title"])
     description = escape(recipe["description"])
     url = f"{SITE_URL}recipe/{recipe['slug']}/"
@@ -72,18 +61,9 @@ def recipe_page(recipe, tag_groups, version):
     }
     if recipe.get("added"):
         data["datePublished"] = recipe["added"]
-    categories = tag_labels(recipe, tag_groups, "Meal") + tag_labels(recipe, tag_groups, "Dish")
-    if categories:
-        data["recipeCategory"] = categories
-    cuisines = tag_labels(recipe, tag_groups, "Cuisine")
-    if cuisines:
-        data["recipeCuisine"] = cuisines
-    diets = [DIETS[tag] for tag in recipe.get("tags", []) if tag in DIETS]
-    if diets:
-        data["suitableForDiet"] = diets
-    tag_names = {tag: label for tags in tag_groups.values() for tag, label in tags.items()}
-    all_labels = [tag_names[tag] for tag in recipe.get("tags", [])]
+    all_labels = [meal_tags[tag] for tag in recipe.get("tags", [])]
     if all_labels:
+        data["recipeCategory"] = all_labels
         data["keywords"] = ", ".join(all_labels)
     if photos:
         data["image"] = [urljoin(url, photo["src"]) for photo in photos]
@@ -182,8 +162,7 @@ def recipe_page(recipe, tag_groups, version):
 
 def build():
     recipes = json.loads((SITE_ROOT / "recipes.json").read_text(encoding="utf-8"))
-    tag_groups = load_tag_groups()
-    known_tags = {tag for tags in tag_groups.values() for tag in tags}
+    meal_tags = load_tag_groups()["Meal"]
     version = asset_version()
     pages = {}
     for recipe in recipes:
@@ -193,12 +172,12 @@ def build():
         for photo in recipe.get("photos", []):
             if not (recipe_dir(slug) / photo["src"]).is_file():
                 raise ValueError(f"Missing photo for {slug!r}: recipe/{slug}/{photo['src']}")
-        unknown = [tag for tag in recipe.get("tags", []) if tag not in known_tags]
+        unknown = [tag for tag in recipe.get("tags", []) if tag not in meal_tags]
         if unknown:
             raise ValueError(f"Unknown tags for {slug!r}: {', '.join(unknown)} (add them to tags.json)")
         if recipe.get("added"):
             date.fromisoformat(recipe["added"])
-        pages[slug] = recipe_page(recipe, tag_groups, version)
+        pages[slug] = recipe_page(recipe, meal_tags, version)
 
     for slug, html in pages.items():
         path = recipe_dir(slug) / "index.html"

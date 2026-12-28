@@ -136,10 +136,6 @@ h3 { font-size: 1.25rem; }
 .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
 .chip[aria-pressed="true"]::before { content: "✓ "; content: "✓ " / ""; }
 .index-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: .75rem;
   padding: 1rem;
 }
 .index-select { color: var(--accent); font-weight: 700; }
