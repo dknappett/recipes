@@ -56,6 +56,23 @@
     "description": "Golden chicken in a creamy Madeira and mushroom sauce with pancetta and tarragon, served with buttery mash and green beans.",
     "added": "2026-12-28",
     "tags": ["dinner", "main", "chicken"],
+    "photos": [
+      {
+        "src": "photos/plated-chicken.webp",
+        "alt": "Creamy mushroom chicken with buttery mashed potatoes and green beans",
+        "caption": "Creamy mushroom chicken with buttery mash"
+      },
+      {
+        "src": "photos/mushroom-sauce.webp",
+        "alt": "Chicken pieces in creamy wild mushroom sauce with pancetta and tarragon",
+        "caption": "Chicken and wild mushrooms in the creamy sauce"
+      },
+      {
+        "src": "photos/serving-with-mash.webp",
+        "alt": "Creamy mushroom sauce being spooned over chicken beside mash and green beans",
+        "caption": "Serving the chicken with mash and green beans"
+      }
+    ],
     "prep": "25 min",
     "cook": "40 min",
     "servings": 4,

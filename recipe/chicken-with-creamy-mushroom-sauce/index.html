@@ -82,9 +82,15 @@
     "Dinner",
     "Main"
   ],
-  "keywords": "Dinner, Main, Chicken"
+  "keywords": "Dinner, Main, Chicken",
+  "image": [
+    "https://dknappett.github.io/recipes/recipe/chicken-with-creamy-mushroom-sauce/photos/plated-chicken.webp",
+    "https://dknappett.github.io/recipes/recipe/chicken-with-creamy-mushroom-sauce/photos/mushroom-sauce.webp",
+    "https://dknappett.github.io/recipes/recipe/chicken-with-creamy-mushroom-sauce/photos/serving-with-mash.webp"
+  ]
 }
     </script>
+    <script type="module" src="../../carousel.js?v=1b71921760"></script>
   </head>
   <body>
     <header class="masthead">
@@ -105,6 +111,18 @@
 <div><dt>Serves</dt><dd>4</dd></div></dl>
           <ul class="tags" role="list" aria-label="Tags"><li>Dinner</li><li>Main</li><li>Chicken</li></ul>
         </header>
+        <section class="gallery" aria-label="Recipe photos">
+          <div class="gallery-track" role="group" aria-label="Scrollable photos" tabindex="0">
+<figure><img src="photos/plated-chicken.webp" alt="Creamy mushroom chicken with buttery mashed potatoes and green beans"><figcaption>Creamy mushroom chicken with buttery mash</figcaption></figure>
+<figure><img src="photos/mushroom-sauce.webp" alt="Chicken pieces in creamy wild mushroom sauce with pancetta and tarragon" loading="lazy"><figcaption>Chicken and wild mushrooms in the creamy sauce</figcaption></figure>
+<figure><img src="photos/serving-with-mash.webp" alt="Creamy mushroom sauce being spooned over chicken beside mash and green beans" loading="lazy"><figcaption>Serving the chicken with mash and green beans</figcaption></figure>
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" aria-label="Previous photo">←</button>
+            <span class="gallery-position" role="status"></span>
+            <button type="button" aria-label="Next photo">→</button>
+          </div>
+        </section>
         <div class="recipe-body">
           <section>
             <h2>Ingredients</h2>
