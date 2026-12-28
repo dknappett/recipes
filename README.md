@@ -1,6 +1,9 @@
 # Recipe Box
 
 A static, public cookbook for GitHub Pages. No build step or dependencies.
+The home page is the recipe index; each recipe links back to it. On narrow
+screens the ingredients and method stack, and on wider screens they sit
+side by side.
 
 ## Add a recipe
 

@@ -25,12 +25,13 @@ function showIndex(recipes) {
   const intro = element('header', null, 'intro');
   intro.append(
     element('p', 'From the kitchen', 'eyebrow'),
-    element('h1', 'Recipes worth keeping.'),
-    element('p', 'A little collection of things to cook again.', 'lede'),
+    element('h1', 'Recipe index'),
+    element('p', 'Choose a recipe to see what you need and how to make it.', 'lede'),
   );
-  const collection = element('section');
-  collection.append(element('h2', 'All recipes'));
+  const collection = element('nav');
+  collection.setAttribute('aria-label', 'All recipes');
   const cards = element('ul', null, 'cards');
+  cards.setAttribute('role', 'list');
   for (const recipe of recipes) {
     const item = element('li');
     const href = `?${new URLSearchParams({ recipe: recipe.slug })}`;
@@ -40,7 +41,7 @@ function showIndex(recipes) {
     const copy = element('div', null, 'card-copy');
     copy.append(
       element('p', `${recipe.prep} prep · ${recipe.cook} cook`, 'eyebrow'),
-      element('h3', recipe.title),
+      element('h2', recipe.title),
       element('p', recipe.description),
     );
     card.append(copy);
@@ -112,6 +113,9 @@ function showNotice(title, message) {
 }
 
 async function loadRecipes() {
+  const status = element('p', 'Loading recipes…');
+  status.setAttribute('role', 'status');
+  content.replaceChildren(status);
   try {
     const response = await fetch(new URL('./recipes.json', import.meta.url));
     if (!response.ok) throw new Error(`Recipe data returned HTTP ${response.status}`);
