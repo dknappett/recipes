@@ -3,6 +3,23 @@
     "slug": "lemon-butter-beans",
     "title": "Lemon butter beans on toast",
     "description": "Creamy butter beans with lemon, garlic and parsley, spooned over crisp sourdough.",
+    "photos": [
+      {
+        "src": "photos/lemon-butter-beans-toast.webp",
+        "alt": "Lemon butter beans with parsley on two slices of toasted sourdough",
+        "caption": "Lemon butter beans on toasted sourdough"
+      },
+      {
+        "src": "photos/lemon-butter-beans-closeup.webp",
+        "alt": "A close-up of creamy lemon butter beans and parsley on toast",
+        "caption": "A closer look"
+      },
+      {
+        "src": "photos/lemon-butter-beans-pan.webp",
+        "alt": "Lemon butter beans simmering in a pan with parsley and garlic",
+        "caption": "The beans simmering in the pan"
+      }
+    ],
     "prep": "5 min",
     "cook": "10 min",
     "servings": 2,
