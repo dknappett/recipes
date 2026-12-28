@@ -3,9 +3,12 @@
 A static, public cookbook for GitHub Pages. Recipe pages are generated locally
 with Python 3; no packages or server-side code are needed.
 The home page is the recipe index. Search by recipe name or ingredient to
-filter the list as you type. Sort by A–Z (default), Z–A, newest, oldest,
+filter the list as you type. Each search word matches the start of a word,
+so `gar` finds garlic but not sugar. Sort by A–Z (default), Z–A, newest, oldest,
 quickest or longest, and open **Filters** to narrow by meal. Each recipe links
-back to the index. On narrow screens the ingredients and method stack, and on
+back to the index. Search and filters keep recipe cards the same width.
+Prep, chill (where applicable), and cook times appear at the bottom of each
+recipe card. On narrow screens the ingredients and method stack, and on
 wider screens they sit side by side.
 
 ## Add a recipe

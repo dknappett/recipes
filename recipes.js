@@ -32,6 +32,13 @@ function minutes(value) {
   return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 0;
 }
 
+function startsWord(text, term) {
+  for (let index = text.indexOf(term); index !== -1; index = text.indexOf(term, index + 1)) {
+    if (index === 0 || !/[\p{L}\p{N}]/u.test(text[index - 1])) return true;
+  }
+  return false;
+}
+
 function select(labelText, options) {
   const label = element('label', labelText, 'index-select');
   const control = element('select');
@@ -94,9 +101,9 @@ function showIndex(recipes, tagGroups) {
     const copy = element('div', null, 'card-copy');
     const chillTime = recipe.chill ? `${recipe.chill} chill · ` : '';
     copy.append(
-      element('p', `${recipe.prep} prep · ${chillTime}${recipe.cook} cook`, 'eyebrow'),
       element('h2', recipe.title),
       element('p', recipe.description),
+      element('p', `${recipe.prep} prep · ${chillTime}${recipe.cook} cook`, 'eyebrow'),
     );
     card.append(copy);
     item.append(card);
@@ -164,7 +171,7 @@ function showIndex(recipes, tagGroups) {
     clear.hidden = !active;
     let matches = 0;
     for (const entry of entries) {
-      entry.item.hidden = !terms.every((term) => entry.text.includes(term))
+      entry.item.hidden = !terms.every((term) => startsWord(entry.text, term))
         || !selected.every((tags) => tags.some((tag) => entry.tags.has(tag)));
       if (!entry.item.hidden) matches++;
     }
