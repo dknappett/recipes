@@ -13,10 +13,10 @@ function link(text, href, className) {
   return node;
 }
 
-function photoImage(photo) {
+function photoImage(src, alt) {
   const image = element('img');
-  image.src = photo.src;
-  image.alt = photo.alt;
+  image.src = src;
+  image.alt = alt;
   image.loading = 'lazy';
   return image;
 }
@@ -40,7 +40,7 @@ function showIndex(recipes) {
     const item = element('li');
     const card = link(null, recipeUrl(recipe.slug), 'card');
     const cover = recipe.photos?.[0];
-    if (cover) card.append(photoImage(cover));
+    if (cover) card.append(photoImage(recipeUrl(recipe.slug) + cover.src, cover.alt));
     const copy = element('div', null, 'card-copy');
     copy.append(
       element('p', `${recipe.prep} prep · ${recipe.cook} cook`, 'eyebrow'),

@@ -21,21 +21,21 @@ Use times such as `0 min`, `10 min`, `1 hr` or `1 hr 20 min` for `prep` and
 
 After editing the recipe data, run `python3 build_recipes.py` from the
 repository root. Commit the updated data and generated pages together. If
-you remove a recipe, remove its generated folder under `recipe/` too.
+you remove a recipe, remove its folder under `recipe/` too, including its photos.
 
 Photos are optional. Upload your own photos (or ones you have permission to
-publish) to `photos/`, then add a `photos` array to the recipe. Image paths
-are relative to the repository root:
+publish) to the recipe’s own folder, `recipe/<slug>/`, then add a `photos`
+array to the recipe. Each `src` is a file name within that folder:
 
 ```json
 "photos": [
   {
-    "src": "photos/beans-on-toast.jpg",
+    "src": "toast.jpg",
     "alt": "Lemon butter beans piled onto toasted sourdough",
     "caption": "Ready to serve"
   },
   {
-    "src": "photos/beans-in-pan.jpg",
+    "src": "pan.jpg",
     "alt": "Butter beans simmering in a frying pan"
   }
 ]

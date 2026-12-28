@@ -2,10 +2,14 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin
 
 SITE_ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://dknappett.github.io/recipes/"
+
+
+def recipe_dir(slug):
+    return SITE_ROOT / "recipe" / slug
 
 
 def duration(value):
@@ -36,20 +40,17 @@ def recipe_page(recipe):
         "recipeInstructions": [{"@type": "HowToStep", "text": step} for step in steps],
     }
     if photos:
-        data["image"] = [urljoin(SITE_URL, photo["src"]) for photo in photos]
+        data["image"] = [urljoin(url, photo["src"]) for photo in photos]
     metadata = json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
 
     gallery = carousel_script = ""
     if photos:
         figures = []
         for index, photo in enumerate(photos):
-            src = photo["src"]
-            if not urlsplit(src).scheme and not src.startswith("/"):
-                src = "../../" + src
             alt = escape(photo["alt"])
             loading = ' loading="lazy"' if index else ""
             caption = f'<figcaption>{escape(photo["caption"])}</figcaption>' if photo.get("caption") else ""
-            figures.append(f'<figure><img src="{escape(src)}" alt="{alt}"{loading}>{caption}</figure>')
+            figures.append(f'<figure><img src="{escape(photo["src"])}" alt="{alt}"{loading}>{caption}</figure>')
         slides = "\n".join(figures)
         if len(photos) == 1:
             gallery = f'        <div class="gallery">{slides}</div>\n'
@@ -136,10 +137,13 @@ def build():
         slug = recipe["slug"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in pages:
             raise ValueError(f"Invalid or duplicate recipe slug: {slug!r}")
+        for photo in recipe.get("photos", []):
+            if not (recipe_dir(slug) / photo["src"]).is_file():
+                raise ValueError(f"Missing photo for {slug!r}: recipe/{slug}/{photo['src']}")
         pages[slug] = recipe_page(recipe)
 
     for slug, html in pages.items():
-        path = SITE_ROOT / "recipe" / slug / "index.html"
+        path = recipe_dir(slug) / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
 
