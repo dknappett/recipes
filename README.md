@@ -8,7 +8,7 @@ side by side.
 
 ## Add a recipe
 
-Edit [`docs/recipes.json`](docs/recipes.json) and add an entry to the array. Copy the
+Edit [`recipes.json`](recipes.json) and add an entry to the array. Copy the
 example as a starting point. Give each recipe a unique `slug` containing
 lowercase letters or digits separated by single hyphens; keep it unchanged
 after sharing the recipe link (`recipe/your-slug/`). Old `?recipe=your-slug`
@@ -21,11 +21,11 @@ Use times such as `0 min`, `10 min`, `1 hr` or `1 hr 20 min` for `prep` and
 
 After editing the recipe data, run `python3 build_recipes.py` from the
 repository root. Commit the updated data and generated pages together. If
-you remove a recipe, remove its generated folder under `docs/recipe/` too.
+you remove a recipe, remove its generated folder under `recipe/` too.
 
 Photos are optional. Upload your own photos (or ones you have permission to
-publish) to `docs/photos/`, then add a `photos` array to the recipe. Image paths
-are relative to `docs/`:
+publish) to `photos/`, then add a `photos` array to the recipe. Image paths
+are relative to the repository root:
 
 ```json
 "photos": [
@@ -56,11 +56,11 @@ embedded in the generated recipe HTML, not the index.
 
 ## Preview and publish
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1`
 and open <http://127.0.0.1:8000/>. Serve the index over HTTP so it can load
 the recipe data.
 
 Push to `main`. In **Settings → Pages**, select **Deploy from a branch**,
-then select **main** and **/docs** if they aren't already set. After
+then select **main** and **/ (root)** if they aren't already set. After
 deployment, the site should be available at <https://dknappett.github.io/recipes/>.
 Everything in the repository, including any photos you upload, is public.
