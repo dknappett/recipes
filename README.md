@@ -24,18 +24,18 @@ repository root. Commit the updated data and generated pages together. If
 you remove a recipe, remove its folder under `recipe/` too, including its photos.
 
 Photos are optional. Upload your own photos (or ones you have permission to
-publish) to the recipe’s own folder, `recipe/<slug>/`, then add a `photos`
-array to the recipe. Each `src` is a file name within that folder:
+publish) to `recipe/<slug>/photos/`, then add a `photos` array to the recipe.
+Each `src` is relative to the recipe folder and includes the `photos/` prefix:
 
 ```json
 "photos": [
   {
-    "src": "toast.jpg",
+    "src": "photos/toast.jpg",
     "alt": "Lemon butter beans piled onto toasted sourdough",
     "caption": "Ready to serve"
   },
   {
-    "src": "pan.jpg",
+    "src": "photos/pan.jpg",
     "alt": "Butter beans simmering in a frying pan"
   }
 ]

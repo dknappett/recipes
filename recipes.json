@@ -5,17 +5,17 @@
     "description": "Creamy butter beans with lemon, garlic and parsley, spooned over crisp sourdough.",
     "photos": [
       {
-        "src": "toast.webp",
+        "src": "photos/toast.webp",
         "alt": "Lemon butter beans with parsley on two slices of toasted sourdough",
         "caption": "Lemon butter beans on toasted sourdough"
       },
       {
-        "src": "closeup.webp",
+        "src": "photos/closeup.webp",
         "alt": "A close-up of creamy lemon butter beans and parsley on toast",
         "caption": "A closer look"
       },
       {
-        "src": "pan.webp",
+        "src": "photos/pan.webp",
         "alt": "Lemon butter beans simmering in a pan with parsley and garlic",
         "caption": "The beans simmering in the pan"
       }
