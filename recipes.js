@@ -38,10 +38,26 @@ function select(labelText, options) {
   return { label, control };
 }
 
+function compareTitles(a, b) {
+  return a.recipe.title.localeCompare(b.recipe.title);
+}
+
+function compareDates(a, b, newestFirst) {
+  const first = a.recipe.added;
+  const second = b.recipe.added;
+  const dateOrder = first && second
+    ? (newestFirst ? second.localeCompare(first) : first.localeCompare(second))
+    : Number(!first) - Number(!second);
+  return dateOrder || a.order - b.order;
+}
+
 const sorts = {
-  newest: (a, b) => (b.recipe.added ?? '').localeCompare(a.recipe.added ?? '') || a.order - b.order,
-  title: (a, b) => a.recipe.title.localeCompare(b.recipe.title),
-  quickest: (a, b) => a.time - b.time || a.recipe.title.localeCompare(b.recipe.title),
+  title: compareTitles,
+  titleReverse: (a, b) => compareTitles(b, a),
+  newest: (a, b) => compareDates(a, b, true),
+  oldest: (a, b) => compareDates(a, b, false),
+  quickest: (a, b) => a.time - b.time || compareTitles(a, b),
+  longest: (a, b) => b.time - a.time || compareTitles(a, b),
 };
 
 function showIndex(recipes, tagGroups) {
@@ -114,7 +130,11 @@ function showIndex(recipes, tagGroups) {
     filters.append(fieldset);
     groups.push(buttons);
   }
-  const sort = select('Sort by', [['title', 'A–Z'], ['newest', 'Newest'], ['quickest', 'Quickest']]);
+  const sort = select('Sort by', [
+    ['title', 'A–Z'], ['titleReverse', 'Z–A'],
+    ['newest', 'Newest'], ['oldest', 'Oldest'],
+    ['quickest', 'Quickest'], ['longest', 'Longest'],
+  ]);
   const clear = element('button', 'Clear filters', 'clear-filters');
   clear.type = 'button';
   clear.addEventListener('click', () => {
