@@ -82,6 +82,92 @@ h3 { font-size: 1.25rem; }
 .recipe-search-status { margin: .5rem 0 0; color: var(--muted); }
 .recipe-search-status:empty { margin: 0; }
 
+.index-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) auto;
+  justify-content: start;
+  align-items: end;
+  gap: .75rem;
+}
+.index-toolbar .recipe-search { max-width: none; }
+.index-toolbar .filters { grid-column: 1 / -1; }
+@media (max-width: 34rem) {
+  .index-toolbar { grid-template-columns: 1fr; }
+  .index-toolbar .index-select { justify-self: start; }
+}
+.filters {
+  max-width: 48rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: white;
+}
+.filters summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-size);
+  padding: 0 1rem;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.filters[open] summary { border-bottom: 1px solid var(--line); }
+.filters fieldset { margin: 0; padding: 1rem 1rem 0; border: 0; }
+.filters legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; clear: both; padding-top: .4rem; }
+.chip, .clear-filters {
+  min-height: var(--touch-size);
+  padding: .4rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+.chip[aria-pressed="true"]::before { content: "✓ "; content: "✓ " / ""; }
+.index-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  padding: 1rem;
+}
+.index-select { color: var(--accent); font-weight: 700; }
+.index-select select {
+  display: block;
+  min-height: var(--touch-size);
+  margin-top: .35rem;
+  padding: .4rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .5rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.clear-filters { background: transparent; color: var(--accent); font-weight: 700; }
+.clear-filters[hidden] { display: none; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.tags li {
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));

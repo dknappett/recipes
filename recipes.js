@@ -25,7 +25,26 @@ function recipeUrl(slug) {
   return `recipe/${encodeURIComponent(slug)}/`;
 }
 
-function showIndex(recipes) {
+function minutes(value) {
+  const match = /^(?:(\d+) hr ?)?(?:(\d+) min)?$/.exec(value ?? '');
+  return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 0;
+}
+
+function select(labelText, options) {
+  const label = element('label', labelText, 'index-select');
+  const control = element('select');
+  for (const [value, text] of options) control.append(new Option(text, value));
+  label.append(control);
+  return { label, control };
+}
+
+const sorts = {
+  newest: (a, b) => (b.recipe.added ?? '').localeCompare(a.recipe.added ?? '') || a.order - b.order,
+  title: (a, b) => a.recipe.title.localeCompare(b.recipe.title),
+  quickest: (a, b) => a.time - b.time || a.recipe.title.localeCompare(b.recipe.title),
+};
+
+function showIndex(recipes, tagGroups) {
   const intro = element('header', null, 'intro');
   intro.append(
     element('p', 'From the kitchen', 'eyebrow'),
@@ -49,7 +68,7 @@ function showIndex(recipes) {
   status.setAttribute('role', 'status');
   const cards = element('ul', null, 'cards');
   cards.setAttribute('role', 'list');
-  const entries = recipes.map((recipe) => {
+  const entries = recipes.map((recipe, order) => {
     const item = element('li');
     const card = link(null, recipeUrl(recipe.slug), 'card');
     const cover = recipe.photos?.[0];
@@ -62,25 +81,82 @@ function showIndex(recipes) {
     );
     card.append(copy);
     item.append(card);
-    cards.append(item);
     const text = [recipe.title, ...recipe.ingredients.flatMap((group) => group.items)]
       .join(' ').toLowerCase();
-    return { item, text };
+    const time = minutes(recipe.prep) + minutes(recipe.cook);
+    return { item, recipe, order, text, time, tags: new Set(recipe.tags ?? []) };
   });
-  const filter = () => {
+
+  const used = new Set(entries.flatMap((entry) => [...entry.tags]));
+  const filters = element('details', null, 'filters');
+  const summary = element('summary', 'Filters');
+  filters.append(summary);
+  const groups = [];
+  for (const group of tagGroups) {
+    const tags = Object.entries(group.tags).filter(([tag]) => used.has(tag));
+    if (!tags.length) continue;
+    const fieldset = element('fieldset');
+    fieldset.append(element('legend', group.label));
+    const chips = element('div', null, 'chips');
+    const buttons = tags.map(([tag, label]) => {
+      const button = element('button', label, 'chip');
+      button.type = 'button';
+      button.value = tag;
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        update();
+      });
+      chips.append(button);
+      return button;
+    });
+    fieldset.append(chips);
+    filters.append(fieldset);
+    groups.push(buttons);
+  }
+  const ready = select('Ready in', [['', 'Any time'], ['30', '30 min or less'], ['60', '1 hr or less']]);
+  const sort = select('Sort by', [['newest', 'Newest'], ['title', 'A–Z'], ['quickest', 'Quickest']]);
+  const clear = element('button', 'Clear filters', 'clear-filters');
+  clear.type = 'button';
+  clear.addEventListener('click', () => {
+    for (const button of groups.flat()) button.setAttribute('aria-pressed', 'false');
+    ready.control.value = '';
+    update();
+  });
+  const controls = element('div', null, 'index-controls');
+  controls.append(ready.label, clear);
+  filters.append(controls);
+  sort.control.addEventListener('change', () => update());
+  ready.control.addEventListener('change', () => update());
+  const toolbar = element('div', null, 'index-toolbar');
+  toolbar.append(search, sort.label, filters);
+
+  function update() {
     const query = input.value.trim().toLowerCase();
     const terms = query ? query.split(/\s+/) : [];
+    const selected = groups
+      .map((buttons) => buttons.filter((button) => button.getAttribute('aria-pressed') === 'true')
+        .map((button) => button.value))
+      .filter((tags) => tags.length);
+    const limit = Number(ready.control.value) || Infinity;
+    const active = selected.flat().length + (limit < Infinity ? 1 : 0);
+    summary.textContent = active ? `Filters (${active})` : 'Filters';
+    clear.hidden = !active;
     let matches = 0;
-    for (const { item, text } of entries) {
-      item.hidden = !terms.every((term) => text.includes(term));
-      if (!item.hidden) matches++;
+    for (const entry of entries) {
+      entry.item.hidden = !terms.every((term) => entry.text.includes(term))
+        || !selected.every((tags) => tags.some((tag) => entry.tags.has(tag)))
+        || entry.time > limit;
+      if (!entry.item.hidden) matches++;
     }
-    status.textContent = !query ? '' : matches === 0 ? 'No matching recipes.'
+    cards.replaceChildren(...[...entries].sort(sorts[sort.control.value]).map((entry) => entry.item));
+    status.textContent = !query && !active ? '' : matches === 0 ? 'No matching recipes.'
       : `${matches} ${matches === 1 ? 'recipe' : 'recipes'} found.`;
-  };
-  input.addEventListener('input', filter);
+  }
+  input.addEventListener('input', update);
+  update();
   collection.append(cards);
-  content.replaceChildren(intro, search, status, collection);
+  content.replaceChildren(intro, toolbar, status, collection);
 }
 
 function showNotice(title, message) {
@@ -92,12 +168,16 @@ async function loadRecipes() {
   status.setAttribute('role', 'status');
   content.replaceChildren(status);
   try {
-    const response = await fetch(new URL('./recipes.json', import.meta.url));
+    const [response, tagResponse] = await Promise.all([
+      fetch(new URL('./recipes.json', import.meta.url)),
+      fetch(new URL('./tags.json', import.meta.url)),
+    ]);
     if (!response.ok) throw new Error(`Recipe data returned HTTP ${response.status}`);
     const recipes = await response.json();
+    const tagGroups = tagResponse.ok ? await tagResponse.json() : [];
     const slug = new URLSearchParams(location.search).get('recipe');
     if (slug === null) {
-      showIndex(recipes);
+      showIndex(recipes, tagGroups);
       return;
     }
     const recipe = recipes.find((entry) => entry.slug === slug);

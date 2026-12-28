@@ -3,7 +3,8 @@
 A static, public cookbook for GitHub Pages. Recipe pages are generated locally
 with Python 3; no packages or server-side code are needed.
 The home page is the recipe index. Search by recipe name or ingredient to
-filter the list as you type. Each recipe links back to the index. On narrow
+filter the list as you type, sort by newest, A–Z or quickest, and open
+**Filters** to narrow by tag or total time. Each recipe links back to the index. On narrow
 screens the ingredients and method stack, and on wider screens they sit side
 by side.
 
@@ -13,8 +14,9 @@ Edit [`recipes.json`](recipes.json) and add an entry to the array. Copy the
 example as a starting point. Give each recipe a unique `slug` containing
 lowercase letters or digits separated by single hyphens; keep it unchanged
 after sharing the recipe link (`recipe/your-slug/`). Old `?recipe=your-slug`
-links redirect to the new pages. The order in the file is the order on the home
-page. Leave out `heading` for an unlabelled ingredient group.
+links redirect to the new pages. Set `added` to the date you added the recipe
+(`YYYY-MM-DD`) for **Newest** sorting. Leave out `heading` for an unlabelled
+ingredient group.
 
 Use times such as `0 min`, `10 min`, `1 hr` or `1 hr 20 min` for `prep` and
 `cook`. Write any timer duration directly in the step (for example,
@@ -47,6 +49,21 @@ page, swipe through multiple photos below the title and cooking times, or use
 the arrow buttons. A single photo appears without controls. Captions are
 optional; add useful alt text for each photo. Omit `photos` or use `[]` for a
 text-only recipe.
+
+## Tags and filters
+
+Add a `tags` array using tag IDs from [`tags.json`](tags.json), for example
+`"tags": ["dinner", "pasta", "vegetarian", "italian", "weeknight"]`. Tags are
+grouped as **Meal**, **Dish**, **Main ingredient**, **Diet**, **Cuisine** and
+**Good for**. Choose any that apply; a recipe can belong to several meals.
+Filters show only tags used by at least one recipe. Selecting several tags in one
+group shows recipes with any of them; selecting tags in different groups shows
+recipes that match every group. **Ready in** uses prep plus cook time.
+
+To add a new tag, add an ID and display name to a group in `tags.json`. Use
+lowercase letters, digits and hyphens for IDs. The build fails if a recipe uses
+a tag not listed there. Tags also appear on the recipe page and in its
+Schema.org data (meal and dish as category, cuisine, diet and keywords).
 
 ## Cook on Apple HomeView
 
