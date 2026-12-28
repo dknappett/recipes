@@ -2,9 +2,10 @@
 
 A static, public cookbook for GitHub Pages. Recipe pages are generated locally
 with Python 3; no packages or server-side code are needed.
-The home page is the recipe index; each recipe links back to it. On narrow
-screens the ingredients and method stack, and on wider screens they sit
-side by side.
+The home page is the recipe index. Search by recipe name or ingredient to
+filter the list as you type. Each recipe links back to the index. On narrow
+screens the ingredients and method stack, and on wider screens they sit side
+by side.
 
 ## Add a recipe
 

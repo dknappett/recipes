@@ -61,6 +61,27 @@ h3 { font-size: 1.25rem; }
   text-transform: uppercase;
 }
 
+.recipe-search {
+  display: block;
+  max-width: 27rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.recipe-search input {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-size);
+  margin-top: .35rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .5rem;
+  background: white;
+  color: var(--ink);
+  font-weight: 400;
+}
+.recipe-search-status { margin: .5rem 0 0; color: var(--muted); }
+.recipe-search-status:empty { margin: 0; }
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));

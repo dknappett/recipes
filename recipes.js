@@ -34,9 +34,22 @@ function showIndex(recipes) {
   );
   const collection = element('nav');
   collection.setAttribute('aria-label', 'All recipes');
+  if (!recipes.length) {
+    collection.append(element('p', 'No recipes have been added yet.'));
+    content.replaceChildren(intro, collection);
+    return;
+  }
+
+  const search = element('label', 'Search recipes', 'recipe-search');
+  const input = element('input');
+  input.type = 'search';
+  input.placeholder = 'Name or ingredient';
+  search.append(input);
+  const status = element('p', null, 'recipe-search-status');
+  status.setAttribute('role', 'status');
   const cards = element('ul', null, 'cards');
   cards.setAttribute('role', 'list');
-  for (const recipe of recipes) {
+  const entries = recipes.map((recipe) => {
     const item = element('li');
     const card = link(null, recipeUrl(recipe.slug), 'card');
     const cover = recipe.photos?.[0];
@@ -50,9 +63,24 @@ function showIndex(recipes) {
     card.append(copy);
     item.append(card);
     cards.append(item);
-  }
-  collection.append(recipes.length ? cards : element('p', 'No recipes have been added yet.'));
-  content.replaceChildren(intro, collection);
+    const text = [recipe.title, ...recipe.ingredients.flatMap((group) => group.items)]
+      .join(' ').toLowerCase();
+    return { item, text };
+  });
+  const filter = () => {
+    const query = input.value.trim().toLowerCase();
+    const terms = query ? query.split(/\s+/) : [];
+    let matches = 0;
+    for (const { item, text } of entries) {
+      item.hidden = !terms.every((term) => text.includes(term));
+      if (!item.hidden) matches++;
+    }
+    status.textContent = !query ? '' : matches === 0 ? 'No matching recipes.'
+      : `${matches} ${matches === 1 ? 'recipe' : 'recipes'} found.`;
+  };
+  input.addEventListener('input', filter);
+  collection.append(cards);
+  content.replaceChildren(intro, search, status, collection);
 }
 
 function showNotice(title, message) {
