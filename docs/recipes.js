@@ -13,12 +13,16 @@ function link(text, href, className) {
   return node;
 }
 
-function photoImage(photo, lazy = false) {
+function photoImage(photo) {
   const image = element('img');
   image.src = photo.src;
   image.alt = photo.alt;
-  if (lazy) image.loading = 'lazy';
+  image.loading = 'lazy';
   return image;
+}
+
+function recipeUrl(slug) {
+  return `recipe/${encodeURIComponent(slug)}/`;
 }
 
 function showIndex(recipes) {
@@ -34,10 +38,9 @@ function showIndex(recipes) {
   cards.setAttribute('role', 'list');
   for (const recipe of recipes) {
     const item = element('li');
-    const href = `?${new URLSearchParams({ recipe: recipe.slug })}`;
-    const card = link(null, href, 'card');
+    const card = link(null, recipeUrl(recipe.slug), 'card');
     const cover = recipe.photos?.[0];
-    if (cover) card.append(photoImage(cover, true));
+    if (cover) card.append(photoImage(cover));
     const copy = element('div', null, 'card-copy');
     copy.append(
       element('p', `${recipe.prep} prep · ${recipe.cook} cook`, 'eyebrow'),
@@ -50,62 +53,6 @@ function showIndex(recipes) {
   }
   collection.append(recipes.length ? cards : element('p', 'No recipes have been added yet.'));
   content.replaceChildren(intro, collection);
-}
-
-function showRecipe(recipe) {
-  document.title = `${recipe.title} | Recipe Box`;
-  const article = element('article');
-  const header = element('header', null, 'intro');
-  const print = element('button', 'Print recipe');
-  print.type = 'button';
-  print.addEventListener('click', () => window.print());
-  const actions = element('div', null, 'recipe-actions');
-  actions.append(link('← All recipes', './'), print);
-  const facts = element('dl', null, 'facts');
-  for (const [label, value] of [['Prep', recipe.prep], ['Cook', recipe.cook], ['Serves', String(recipe.servings)]]) {
-    const fact = element('div');
-    fact.append(element('dt', label), element('dd', value));
-    facts.append(fact);
-  }
-  header.append(actions, element('h1', recipe.title), element('p', recipe.description, 'lede'), facts);
-  article.append(header);
-
-  if (recipe.photos?.length) {
-    const gallery = element('div', null, 'gallery');
-    recipe.photos.forEach((photo, index) => {
-      const figure = element('figure');
-      figure.append(photoImage(photo, index > 0));
-      if (photo.caption) figure.append(element('figcaption', photo.caption));
-      gallery.append(figure);
-    });
-    article.append(gallery);
-  }
-
-  const body = element('div', null, 'recipe-body');
-  const ingredients = element('section');
-  ingredients.append(element('h2', 'Ingredients'));
-  for (const group of recipe.ingredients) {
-    if (group.heading) ingredients.append(element('h3', group.heading));
-    const list = element('ul', null, 'ingredients');
-    for (const ingredient of group.items) {
-      const item = element('li');
-      const label = element('label');
-      const checkbox = element('input');
-      checkbox.type = 'checkbox';
-      label.append(checkbox, element('span', ingredient));
-      item.append(label);
-      list.append(item);
-    }
-    ingredients.append(list);
-  }
-  const method = element('section');
-  method.append(element('h2', 'Method'));
-  const steps = element('ol', null, 'steps');
-  for (const step of recipe.steps) steps.append(element('li', step));
-  method.append(steps);
-  body.append(ingredients, method);
-  article.append(body);
-  content.replaceChildren(article);
 }
 
 function showNotice(title, message) {
@@ -126,7 +73,7 @@ async function loadRecipes() {
       return;
     }
     const recipe = recipes.find((entry) => entry.slug === slug);
-    if (recipe) showRecipe(recipe);
+    if (recipe) location.replace(recipeUrl(recipe.slug));
     else showNotice('Recipe not found', 'This recipe may have moved or been removed.');
   } catch (error) {
     console.error('Could not load recipes:', error);
