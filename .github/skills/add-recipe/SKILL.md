@@ -19,8 +19,12 @@ conventions.
    choices they have already made; do not rewrite a part they asked to keep.
    Preserve ingredient meaning and quantities while formatting the list for
    HomeView. Preserve the method's order, timings, and temperatures, and do
-   not invent conversions, yields, or cooking details. Ask separately only
-   when essential information is missing or ambiguous.
+   not invent conversions, yields, or cooking details. Lightly freshen the
+   method's wording where useful, while keeping its original sequence and
+   grouping of actions into steps. Do not split or combine steps just to make
+   them shorter or impose formal technical-writing rules. Keep familiar
+   cooking terms and timings with the actions they apply to. Ask separately
+   only when essential information is missing or ambiguous.
 3. Organize ingredients into useful headed groups. Keep each ingredient as one
    clear list item with its quantity, unit, and preparation detail together.
    Prefer metric quantities, remove redundant imperial equivalents, and retain
