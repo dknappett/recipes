@@ -1,0 +1,82 @@
+{
+  "title": "Carrot, ginger and walnut cake",
+  "description": "Carrot cake with walnuts and crystallised ginger, topped with fresh ginger cream cheese icing.",
+  "added": "2026-12-28",
+  "tags": [
+    "dessert"
+  ],
+  "photos": [
+    {
+      "src": "photos/carrot-ginger-and-walnut-cake.webp",
+      "alt": "Whole carrot cake on a stand with swirled cream cheese icing, walnuts and crystallised ginger",
+      "caption": "Carrot, ginger and walnut cake (AI-generated illustration)"
+    },
+    {
+      "src": "photos/slice-of-cake.webp",
+      "alt": "Slice of iced carrot cake showing pieces of walnut and flecks of carrot in the crumb",
+      "caption": "A slice of the finished cake (AI-generated illustration)"
+    },
+    {
+      "src": "photos/spreading-the-icing.webp",
+      "alt": "Palette knife spreading icing on the cake beside bowls of walnuts and crystallised ginger",
+      "caption": "Swirling the cream cheese icing (AI-generated illustration)"
+    }
+  ],
+  "prep": "30 min",
+  "cook": "45–55 min",
+  "yield": "8–12 slices",
+  "ingredients": [
+    {
+      "heading": "Cake",
+      "items": [
+        "200 g plain flour",
+        "1 tsp baking powder",
+        "½ tsp bicarbonate of soda",
+        "2 tsp ground ginger",
+        "¼ tsp fine sea salt",
+        "175 g soft light brown sugar",
+        "2 large free-range eggs, at room temperature",
+        "200 ml vegetable oil, plus extra for greasing",
+        "200 g carrots, peeled and coarsely grated",
+        "100 g walnut pieces, roughly chopped, plus extra for decorating",
+        "75 g crystallised ginger, finely chopped, plus extra for decorating"
+      ]
+    },
+    {
+      "heading": "Icing",
+      "items": [
+        "100 g unsalted butter, softened",
+        "100 g icing sugar, sieved if lumpy",
+        "1 tsp cornflour",
+        "100 g cream cheese",
+        "1 tbsp coarsely grated fresh root ginger"
+      ]
+    }
+  ],
+  "steps": [
+    "Preheat the oven to 170°C conventional / 150°C fan / gas mark 3½.",
+    "Prepare a 20 cm springform cake tin: grease the sides with vegetable oil and line the base with baking paper.",
+    "In a mixing bowl, stir together the flour, baking powder, bicarbonate of soda, ground ginger and salt.",
+    "In a separate large bowl, beat the sugar, eggs and oil until thoroughly combined.",
+    "Gradually beat in the flour mixture. The batter will be stiff at this point.",
+    "Beat in the grated carrots to loosen the batter.",
+    "Fold in the walnuts and crystallised ginger until evenly distributed.",
+    "Transfer the batter to the prepared tin and smooth the top. It may look shallow, but it will rise in the oven.",
+    "Bake for 45–55 minutes, until the top is set and golden brown and the cake starts to pull away from the sides. A cake tester should pick up only a few crumbs.",
+    "On a wire rack, leave the cake to cool in its tin.",
+    "In a mixing bowl, beat the butter and icing sugar together while the cake cools.",
+    "Beat in the cornflour.",
+    "Beat in half the cream cheese, then add the rest once the first half is mixed in. Stop as soon as the icing is combined so it doesn't turn runny.",
+    "Over the bowl, squeeze the juice from the grated fresh ginger. Discard the pulp and stir the juice into the icing.",
+    "Cover the bowl with cling film and refrigerate the icing.",
+    "Once the cake has cooled completely, take the icing out of the fridge and leave it at room temperature for about 20 minutes.",
+    "Beat the icing briefly until smooth.",
+    "Remove the cake from the tin and transfer it to a plate or cake stand.",
+    "Spread the icing over the top and swirl it lightly.",
+    "Scatter the extra chopped walnuts and crystallised ginger over the icing."
+  ],
+  "tips": [
+    "Rub the crystallised ginger pieces between your fingers to remove loose sugar. Chop them into small pieces without crushing them into a paste.",
+    "If it's easier, break up the walnut pieces by hand rather than chopping them on a board."
+  ]
+}
